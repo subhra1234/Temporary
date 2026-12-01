@@ -1,48 +1,56 @@
 // =========================================================================
 // 1. PERSONALIZE THESE SETTINGS BEFORE UPLOADING TO GITHUB
+//  "Happy Birthday to the brightest, most cheerful person! Onek valo katuk tomar din. Etodur e thekeo karor sathe eto comfortable feel kora jay eta jantam na tomar sathe alap na hole! You have no idea tumi amar life e kotota contribute korecho. Ekta rough somoye amar life e enter korechile out of the blue. Ar janina kivabe etogulo mas kete gelo. Tomar theke ami onek kichu sikhechi. Ekhon nijeke onek better express korte pari without hesitation. Tomay haste dekhle mon valo hoye jay. May you stay happy and blessed for the rest of your life. Jotodurei thaki, amar blessings ar prayers sob somoy tomar opor thakbe. I wish the happiest birthday to the sweetest girl. Happy birthday ✨🎂. Ar nicher box tay lekho ki khete chao. It's good je zomato exist kore nahole to kichu khawateo partam na."=========================================================================// =========================================================================
+// 1. PERSONALIZE THESE SETTINGS BEFORE UPLOADING TO GITHUB
 // =========================================================================
 const CONFIG = {
-  herName: "HER_NAME_HERE", // Replace with her name
+  herName: "Nilakshiiii", // Replace with her name
 
   // Your WhatsApp number with country code, no '+' or spaces (e.g., "919876543210")
-  yourWhatsAppNumber: "919876543210",
+  yourWhatsAppNumber: "919051142970",
 
-  // Image filenames inside the same GitHub repository folder
-  photo1Url: "Pics/pic1.jpg",
-  photo2Url: "Pics/pic2.jpg",
-  photo3Url: "Pics/pic3.jpg",
+  // Photo filenames inside the same GitHub repository folder
+  fullScreenPhotoUrl: "Pics/Pic1.jpg", // Slide 2 full-screen photo (for ice cream)
+  finalWishPhotoUrl: "Pics/Pic2.jpg",  // Slide 3 circular avatar photo
 
-  // Hardcoded Ice Cream coordinates (% from top and left of each photo box)
-  // Adjust these numbers after previewing so the cone sits right at her mouth
-  iceCream1Pos: { top: "62%", left: "50%" },
-  iceCream2Pos: { top: "60%", left: "52%" },
+  // Your custom song filename in the same folder (plays automatically on Slide 3)
+  bdaySongurl: "Sounds/bdaysong.mp3",
+  finalSongUrl: "Sounds/foreverYoung.mp3",
+  blowSoundUrl: "Sounds/airblow.mp3",
+  slurpSoundUrl: "Sounds/slurp.mp3",
+
+  // Hardcoded Ice Cream coordinates (% from top and left of the full screen)
+  // Adjust these numbers on your phone preview so the cone sits right at her mouth!
+  iceCreamPos: { top: "50%", left: "53%" },
+  tonguePos:{top:"45%", left:"53% "},
 
   // Warm birthday message shown on the final card
   warmWishMessage:
-    "Happy Birthday to the brightest, most cheerful person! Onek valo katuk tomar din. Etodur e thekeo karor sathe eto comfortable feel kora jay eta jantam na tomar sathe alap na hole! You have no idea tumi amar life e kotota contribute korecho. Ekta rough somoye amar life e enter korechile out of the blue. Ar janina kivabe etogulo mas kete gelo. Tomar theke ami onek kichu sikhechi. Ekhon nijeke onek better express korte pari without hesitation. Tomay haste dekhle mon valo hoye jay. May you stay happy and blessed for the rest of your life. Jotodurei thaki, amar blessings ar prayers sob somoy tomar opor thakbe. I wish the happiest birthday to the sweetest girl. Happy birthday ✨🎂. Ar nicher box tay lekho ki khete chao. It's good je zomato exist kore nahole to kichu khawateo partam na."
+    "appy Birthday to the brightest, most cheerful person! Onek valo katuk tomar din. Etodur e thekeo karor sathe eto comfortable feel kora jay eta jantam na tomar sathe alap na hole! You have no idea tumi amar life e kotota contribute korecho. Ekta rough somoye amar life e enter korechile out of the blue. Ar janina kivabe etogulo mas kete gelo. Tomar theke ami onek kichu sikhechi. Ekhon nijeke onek better express korte pari without hesitation. Tomay haste dekhle mon valo hoye jay. May you stay happy and blessed for the rest of your life. Jotodurei thaki, amar blessings ar prayers sob somoy tomar opor thakbe. I wish the happiest birthday to the sweetest girl. Happy birthday ✨🎂. Ar nicher box tay lekho ki khete chao. It's good je zomato exist kore nahole to kichu khawateo partam na."
 };
 // =========================================================================
 
 // Populate DOM from CONFIG
 document.getElementById("name-slot").textContent = CONFIG.herName;
-document.getElementById("photo-1-img").src = CONFIG.photo1Url;
-document.getElementById("photo-2-img").src = CONFIG.photo2Url;
-document.getElementById("photo-3-img").src = CONFIG.photo3Url;
+document.getElementById("photo-1-img").src = CONFIG.fullScreenPhotoUrl;
+document.getElementById("photo-2-img").src = CONFIG.finalWishPhotoUrl;
 document.getElementById("warm-wish").textContent = CONFIG.warmWishMessage;
+
+const finalSong = document.getElementById("final-song");
+finalSong.src = CONFIG.finalSongUrl;
+const bdaySong =document.getElementById("bday-song");
+bdaySong.src=CONFIG.bdaySongurl;
+const blow= document.getElementById("blow");
+blow.src= CONFIG.blowSoundUrl;
+const slurp= document.getElementById("slurp");
+slurp.src=CONFIG.slurpSoundUrl;
 
 const ic1 = document.getElementById("icecream-1");
 const t1 = document.getElementById("tongue-1");
-ic1.style.top = CONFIG.iceCream1Pos.top;
-ic1.style.left = CONFIG.iceCream1Pos.left;
-t1.style.top = CONFIG.iceCream1Pos.top;
-t1.style.left = CONFIG.iceCream1Pos.left;
-
-const ic2 = document.getElementById("icecream-2");
-const t2 = document.getElementById("tongue-2");
-ic2.style.top = CONFIG.iceCream2Pos.top;
-ic2.style.left = CONFIG.iceCream2Pos.left;
-t2.style.top = CONFIG.iceCream2Pos.top;
-t2.style.left = CONFIG.iceCream2Pos.left;
+ic1.style.top = CONFIG.iceCreamPos.top;
+ic1.style.left = CONFIG.iceCreamPos.left;
+t1.style.top = CONFIG.tonguePos.top;
+t1.style.left = CONFIG.tonguePos.left;
 
 // Generate Floating Bokeh Background Lights
 const bokehLayer = document.getElementById("bokeh-layer");
@@ -59,7 +67,7 @@ for (let i = 0; i < 18; i++) {
 }
 
 // Interactive State
-let stage = 1; // 1 = candles, 2 = ice cream, 3 = final wish
+let stage = 1; // 1 = candles, 2 = full-screen ice cream, 3 = final wish
 let isHolding = false;
 let blowProgress = 0;
 let eatProgress = 0;
@@ -80,7 +88,6 @@ const smokes = [
   document.getElementById("smoke-2"),
   document.getElementById("smoke-3")
 ];
-const song = document.getElementById("bday-song");
 
 // Touch & Mouse Hold Handlers
 function onPressStart(e) {
@@ -88,14 +95,12 @@ function onPressStart(e) {
   isHolding = true;
   if (stage === 2 && !iceCreamDone) {
     t1.classList.add("licking");
-    t2.classList.add("licking");
   }
 }
 
 function onPressEnd() {
   isHolding = false;
   t1.classList.remove("licking");
-  t2.classList.remove("licking");
 }
 
 window.addEventListener("touchstart", onPressStart, { passive: true });
@@ -103,15 +108,15 @@ window.addEventListener("touchend", onPressEnd);
 window.addEventListener("mousedown", onPressStart);
 window.addEventListener("mouseup", onPressEnd);
 
-// Spawn playful "nom!" / "yum!" text over the photos
+// Spawn playful "nom!" / "yum!" text
 function spawnNomText(layerId, pos) {
   const words = ["nom!", "yum!", "lick!", "sweet!"];
   const el = document.createElement("span");
   el.className = "nom-pop";
   el.textContent = words[Math.floor(Math.random() * words.length)];
-  const offsetX = (Math.random() - 0.5) * 40;
+  const offsetX = (Math.random() - 0.5) * 60;
   el.style.left = `calc(${pos.left} + ${offsetX}px)`;
-  el.style.top = `calc(${pos.top} - 20px)`;
+  el.style.top = `calc(${pos.top} - 30px)`;
   document.getElementById(layerId).appendChild(el);
   setTimeout(() => el.remove(), 800);
 }
@@ -122,6 +127,7 @@ function tick() {
   if (stage === 1 && !candlesOut) {
     if (isHolding) {
       blowProgress += 1.35;
+      blow.play().catch(() => {});;
       const ratio = Math.min(1, blowProgress / 100);
       candleGlow.style.opacity = `${Math.max(0.1, 1 - ratio)}`;
 
@@ -150,14 +156,13 @@ function tick() {
   if (stage === 2 && !iceCreamDone) {
     if (isHolding) {
       eatProgress += 0.85;
+      slurp.play().catch(() => {});;
       const eaten = Math.min(100, eatProgress);
       ic1.style.clipPath = `inset(${eaten}% 0% 0% 0%)`;
-      ic2.style.clipPath = `inset(${eaten}% 0% 0% 0%)`;
 
       nomTimer++;
-      if (nomTimer % 18 === 0) {
-        spawnNomText("nom-layer-1", CONFIG.iceCream1Pos);
-        spawnNomText("nom-layer-2", CONFIG.iceCream2Pos);
+      if (nomTimer % 16 === 0) {
+        spawnNomText("nom-layer-1", CONFIG.iceCreamPos);
       }
     }
 
@@ -182,7 +187,7 @@ function extinguishCandles() {
   document.getElementById("blow-controls").style.opacity = "0";
   document.getElementById("birthday-banner").classList.add("show");
 
-  song.play().catch(() => {});
+  bdaySong.play().catch(() => {});
   launchConfetti();
 
   setTimeout(() => {
@@ -196,15 +201,18 @@ function extinguishCandles() {
   }, 4000);
 }
 
-// Transition: Scene 2 -> Scene 3
+// Transition: Scene 2 -> Scene 3 (Switch to Custom Song)
 function finishIceCream() {
   t1.classList.remove("licking");
-  t2.classList.remove("licking");
   ic1.style.opacity = "0";
-  ic2.style.opacity = "0";
   document.getElementById("eat-prompt").textContent = "All gone! Yum! 😋✨";
 
   setTimeout(() => {
+    // Stop the birthday piano track and play your custom song
+    bdaySong.pause();
+    bdaySong.currentTime = 0;
+    finalSong.play().catch(() => {});
+
     document.getElementById("scene-2").classList.add("hidden");
     document.getElementById("scene-3").classList.remove("hidden");
     stage = 3;

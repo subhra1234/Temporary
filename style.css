@@ -1,7 +1,6 @@
 :root {
   --bg-deep: #130428;
   --bg-mid: #2b1055;
-  --bg-accent: #4c1d95;
   --gold: #ffde59;
   --pink-light: #ffccd5;
   --pink-mid: #ff758f;
@@ -58,7 +57,7 @@ html, body {
   z-index: 20;
 }
 
-/* --- SCENE TRANSITIONS --- */
+/* --- SCENE TRANSITIONS --- *//* --- SCENE TRANSITIONS --- */
 .scene {
   position: fixed;
   inset: 0;
@@ -71,13 +70,26 @@ html, body {
   transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Enable smooth vertical scrolling on the final wish screen */
+#scene-3 {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  justify-content: flex-start;
+  padding: 36px 20px 60px 20px;
+}
+
+/* Keeps the card centered when short, but allows full top-to-bottom scrolling when tall */
+#scene-3 .wish-card {
+  margin: auto 0;
+}
+
 .scene.hidden {
   opacity: 0;
   pointer-events: none;
-  transform: scale(0.94) translateY(15px);
+  transform: scale(0.95);
 }
 
-/* --- SCENE 1: BANNER & SOPHISTICATED CAKE --- */
+/* --- SCENE 1: BANNER & CAKE --- */
 .banner {
   text-align: center;
   margin-bottom: 24px;
@@ -300,17 +312,19 @@ html, body {
   font-weight: 700;
   color: var(--pink-light);
   text-align: center;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
   animation: pulseHint 1.6s infinite ease-in-out;
 }
 
 .progress-track {
   width: 220px;
   height: 10px;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.2);
   border-radius: 999px;
   margin-top: 12px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
 .progress-fill {
@@ -321,75 +335,66 @@ html, body {
 }
 
 @keyframes pulseHint {
-  0%, 100% { opacity: 0.78; transform: scale(1); }
+  0%, 100% { opacity: 0.85; transform: scale(1); }
   50% { opacity: 1; transform: scale(1.03); }
 }
 
-/* --- SCENE 2: POLAROIDS + ICE CREAM + TONGUE --- */
-.polaroid-stage {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  align-items: center;
+/* --- SCENE 2: FULL-SCREEN PHOTO + ICE CREAM + TONGUE --- */
+.fullscreen-scene {
+  padding: 0;
 }
 
-.polaroid {
-  background: #fffdf9;
-  padding: 10px 10px 32px 10px;
-  border-radius: 6px;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
-  position: relative;
-  transition: transform 0.3s ease;
-}
-
-.tilt-left { transform: rotate(-2.5deg); }
-.tilt-right { transform: rotate(2.5deg); }
-
-.polaroid-caption {
+.fullscreen-photo {
   position: absolute;
-  bottom: 7px;
-  left: 0;
-  right: 0;
-  text-align: center;
-  color: #3b2f4a;
-  font-family: 'Fredoka', cursive;
-  font-size: 0.92rem;
-}
-
-.photo-frame {
-  position: relative;
-  width: 215px;
-  height: 215px;
-  overflow: hidden;
-  background: #241734;
-  border-radius: 3px;
-}
-
-.her-photo {
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
+  object-position: center;
+  z-index: 1;
+}
+
+.fullscreen-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.1) 0%,
+    rgba(0, 0, 0, 0.05) 60%,
+    rgba(19, 4, 40, 0.78) 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fullscreen-controls {
+  position: absolute;
+  bottom: 42px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  z-index: 8;
+  margin-top: 0;
 }
 
 .ice-cream-overlay {
   position: absolute;
-  width: 68px;
-  height: 92px;
+  width: 95px;
+  height: 130px;
   transform: translate(-50%, -50%);
   pointer-events: none;
   z-index: 4;
-  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
   transition: opacity 0.35s ease;
 }
 
 .tongue {
   position: absolute;
-  width: 32px;
-  height: 40px;
+  width: 44px;
+  height: 55px;
   background: linear-gradient(180deg, #ff758f 0%, #ff4d6d 100%);
-  border: 2px solid #a4133c;
-  border-radius: 8px 8px 18px 18px;
+  border: 2.5px solid #a4133c;
+  border-radius: 10px 10px 22px 22px;
   transform: translate(-50%, -15%) scaleY(0);
   transform-origin: top center;
   opacity: 0;
@@ -400,10 +405,10 @@ html, body {
 .tongue::after {
   content: '';
   position: absolute;
-  top: 4px;
+  top: 6px;
   left: 50%;
-  width: 2px;
-  height: 20px;
+  width: 2.5px;
+  height: 28px;
   background: #a4133c;
   transform: translateX(-50%);
   border-radius: 2px;
@@ -429,15 +434,15 @@ html, body {
 .nom-pop {
   position: absolute;
   font-family: 'Fredoka', cursive;
-  font-size: 0.95rem;
+  font-size: 1.25rem;
   color: var(--gold);
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+  text-shadow: 0 3px 8px rgba(0, 0, 0, 0.85);
   animation: popFloat 0.8s ease-out forwards;
 }
 
 @keyframes popFloat {
-  0% { opacity: 1; transform: translate(-50%, 0) scale(0.7); }
-  100% { opacity: 0; transform: translate(-50%, -32px) scale(1.15); }
+  0% { opacity: 1; transform: translate(-50%, 0) scale(0.75); }
+  100% { opacity: 0; transform: translate(-50%, -45px) scale(1.2); }
 }
 
 /* --- SCENE 3: GLASSMORPHIC FINAL WISH CARD --- */
@@ -455,8 +460,8 @@ html, body {
 }
 
 .avatar-ring {
-  width: 146px;
-  height: 146px;
+  width: 200px;
+  height: 200px;
   margin: 0 auto 14px auto;
   padding: 4px;
   border-radius: 50%;
@@ -467,6 +472,7 @@ html, body {
 .final-photo {
   width: 100%;
   height: 100%;
+  object-position: 60% 10%;
   border-radius: 50%;
   object-fit: cover;
   display: block;

@@ -15,11 +15,13 @@
   <div id="bokeh-layer" aria-hidden="true"></div>
   <canvas id="confetti-canvas"></canvas>
 
-  <!-- Online Happy Birthday Piano Track -->
-  <audio id="bday-song" preload="auto" loop>
-    <source src="https://upload.wikimedia.org/wikipedia/commons/6/6e/Happy_Birthday_to_You_-_piano.ogg" type="audio/ogg" />
-    <source src="https://www.soundjay.com/human/sounds/applause-01.mp3" type="audio/mpeg" />
-  </audio>
+  <!-- Track 1: Online Happy Birthday Piano Track (Plays on Candle Blow) -->
+  <audio id="bday-song" preload="auto" ></audio>
+<audio id="blow" preload="auto" ></audio>
+<audio id="slurp" preload="auto" ></audio>
+  <!-- Track 2: Your Custom Local Song (Plays Automatically on Slide 3) -->
+  <audio id="final-song" preload="auto" loop></audio>
+
 
   <!-- ================= SCENE 1: CAKE & CANDLES ================= -->
   <main id="scene-1" class="scene">
@@ -78,69 +80,34 @@
     </div>
   </main>
 
-  <!-- ================= SCENE 2: POLAROIDS + ICE CREAM ================= -->
-  <section id="scene-2" class="scene hidden">
-    <div class="polaroid-stage">
-      <!-- Polaroid 1 -->
-      <div class="polaroid tilt-left" id="card-1">
-        <div class="photo-frame">
-          <img id="photo-1-img" class="her-photo" src="" alt="Birthday memory 1" />
-          <div id="tongue-1" class="tongue"></div>
-          <div id="nom-layer-1" class="nom-layer"></div>
+  <!-- ================= SCENE 2: FULL-SCREEN PHOTO + ICE CREAM ================= -->
+  <section id="scene-2" class="scene fullscreen-scene hidden">
+    <img id="photo-1-img" class="fullscreen-photo" src="" alt="Birthday girl" />
+    <div class="fullscreen-vignette"></div>
 
-          <!-- Detailed SVG Soft-Serve Ice Cream -->
-          <svg id="icecream-1" class="ice-cream-overlay" viewBox="0 0 100 140">
-            <defs>
-              <linearGradient id="coneGrad1" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#f4a261" />
-                <stop offset="100%" stop-color="#b5651d" />
-              </linearGradient>
-            </defs>
-            <polygon points="28,68 72,68 50,134" fill="url(#coneGrad1)" stroke="#8d4910" stroke-width="2.5" stroke-linejoin="round" />
-            <line x1="36" y1="84" x2="64" y2="84" stroke="#8d4910" stroke-width="1.5" opacity="0.5" />
-            <line x1="41" y1="102" x2="59" y2="102" stroke="#8d4910" stroke-width="1.5" opacity="0.5" />
-            <circle cx="50" cy="54" r="24" fill="#ff758f" />
-            <circle cx="38" cy="40" r="15" fill="#fff0f3" />
-            <circle cx="62" cy="42" r="14" fill="#ffde59" />
-            <circle cx="50" cy="26" r="13" fill="#ff8fa3" />
-            <circle cx="50" cy="12" r="6" fill="#d90429" />
-            <circle cx="48" cy="10" r="2" fill="#ffffff" opacity="0.8" />
-          </svg>
-        </div>
-        <div class="polaroid-caption">Sweetest birthday girl 🍓</div>
-      </div>
+    <!-- Interactive Tongue, Nom Popups & Ice Cream Overlay -->
+    <div id="tongue-1" class="tongue"></div>
+    <div id="nom-layer-1" class="nom-layer"></div>
 
-      <!-- Polaroid 2 -->
-      <div class="polaroid tilt-right" id="card-2">
-        <div class="photo-frame">
-          <img id="photo-2-img" class="her-photo" src="" alt="Birthday memory 2" />
-          <div id="tongue-2" class="tongue"></div>
-          <div id="nom-layer-2" class="nom-layer"></div>
+    <svg id="icecream-1" class="ice-cream-overlay" viewBox="0 0 100 140">
+      <defs>
+        <linearGradient id="coneGrad1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#f4a261" />
+          <stop offset="100%" stop-color="#b5651d" />
+        </linearGradient>
+      </defs>
+      <polygon points="28,68 72,68 50,134" fill="url(#coneGrad1)" stroke="#8d4910" stroke-width="2.5" stroke-linejoin="round" />
+      <line x1="36" y1="84" x2="64" y2="84" stroke="#8d4910" stroke-width="1.5" opacity="0.5" />
+      <line x1="41" y1="102" x2="59" y2="102" stroke="#8d4910" stroke-width="1.5" opacity="0.5" />
+      <circle cx="50" cy="54" r="24" fill="#ff758f" />
+      <circle cx="38" cy="40" r="15" fill="#fff0f3" />
+      <circle cx="62" cy="42" r="14" fill="#ffde59" />
+      <circle cx="50" cy="26" r="13" fill="#ff8fa3" />
+      <circle cx="50" cy="12" r="6" fill="#d90429" />
+      <circle cx="48" cy="10" r="2" fill="#ffffff" opacity="0.8" />
+    </svg>
 
-          <!-- Detailed SVG Mint-Berry Ice Cream -->
-          <svg id="icecream-2" class="ice-cream-overlay" viewBox="0 0 100 140">
-            <defs>
-              <linearGradient id="coneGrad2" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#f4a261" />
-                <stop offset="100%" stop-color="#b5651d" />
-              </linearGradient>
-            </defs>
-            <polygon points="28,68 72,68 50,134" fill="url(#coneGrad2)" stroke="#8d4910" stroke-width="2.5" stroke-linejoin="round" />
-            <line x1="36" y1="84" x2="64" y2="84" stroke="#8d4910" stroke-width="1.5" opacity="0.5" />
-            <line x1="41" y1="102" x2="59" y2="102" stroke="#8d4910" stroke-width="1.5" opacity="0.5" />
-            <circle cx="50" cy="54" r="24" fill="#72efdd" />
-            <circle cx="38" cy="40" r="15" fill="#ff8fa3" />
-            <circle cx="62" cy="42" r="14" fill="#fff0f3" />
-            <circle cx="50" cy="26" r="13" fill="#c77dff" />
-            <circle cx="50" cy="12" r="6" fill="#d90429" />
-            <circle cx="48" cy="10" r="2" fill="#ffffff" opacity="0.8" />
-          </svg>
-        </div>
-        <div class="polaroid-caption">Extra scoop for you 🍦</div>
-      </div>
-    </div>
-
-    <div class="controls-box">
+    <div class="controls-box fullscreen-controls">
       <p id="eat-prompt" class="hold-instruction">Hold the screen to finish the ice cream! 👅🍦</p>
       <div class="progress-track">
         <div id="eat-progress" class="progress-fill"></div>
@@ -152,17 +119,17 @@
   <section id="scene-3" class="scene hidden">
     <div class="wish-card">
       <div class="avatar-ring">
-        <img id="photo-3-img" class="final-photo" src="" alt="Birthday Girl" />
+        <img id="photo-2-img" class="final-photo" src="" alt="Birthday Girl" />
       </div>
 
-      <h2 class="wish-heading">A Special Wish For You ✨</h2>
+      <h2 class="wish-heading">May you stay forever young ✨</h2>
       <p id="warm-wish" class="warm-wish-text"></p>
 
       <div class="craving-chips" id="craving-chips">
         <button type="button" class="chip" data-food="Chocolate Truffle Cake 🍫">Cake 🍫</button>
         <button type="button" class="chip" data-food="Cheesy Pizza 🍕">Pizza 🍕</button>
         <button type="button" class="chip" data-food="Ice Cream Tub 🍨">Ice Cream 🍨</button>
-        <button type="button" class="chip" data-food="Boba & Pastries 🧋">Boba &amp; Treats 🧋</button>
+        <button type="button" class="chip" data-food="Boba & Pastries 🧋">Biriyani &amp; cold drinks 🧋</button>
       </div>
 
       <input
