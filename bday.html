@@ -1,660 +1,184 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Happy Birthday!</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Quicksand:wght@500;700&display=swap');
-
-  * {
-    box-sizing: border-box;
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-touch-callout: none;
-  }
-
-  body, html {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    background: radial-gradient(circle at center, #2b1055 0%, #120428 100%);
-    font-family: 'Quicksand', sans-serif;
-    color: #fff;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .scene {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    transition: opacity 0.8s ease, transform 0.8s ease;
-  }
-
-  .hidden {
-    opacity: 0;
-    pointer-events: none;
-    transform: scale(0.95);
-  }
-
-  /* --- SCENE 1: CAKE & CANDLES --- */
-  #birthday-banner {
-    font-family: 'Fredoka', cursive;
-    font-size: 2.3rem;
-    text-align: center;
-    color: #ffde59;
-    text-shadow: 0 4px 15px rgba(255, 222, 89, 0.5);
-    margin-bottom: 30px;
-    opacity: 0;
-    transform: translateY(-20px);
-    transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  #birthday-banner.show {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .cake-wrapper {
-    position: relative;
-    width: 240px;
-    height: 220px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    transition: transform 1s ease-in, opacity 0.8s ease-in;
-  }
-
-  .cake-wrapper.drop-down {
-    transform: translateY(120vh);
-    opacity: 0;
-  }
-
-  .candles {
-    display: flex;
-    gap: 28px;
-    margin-bottom: -5px;
-    z-index: 2;
-  }
-
-  .candle {
-    width: 14px;
-    height: 55px;
-    background: repeating-linear-gradient(45deg, #fff, #fff 6px, #ff6b8b 6px, #ff6b8b 12px);
-    border-radius: 4px;
-    position: relative;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
-  }
-
-  .flame {
-    position: absolute;
-    top: -26px;
-    left: 50%;
-    transform: translateX(-50%) scale(1);
-    width: 16px;
-    height: 24px;
-    background: radial-gradient(ellipse at bottom, #fff 10%, #ffde59 45%, #ff5e00 90%);
-    border-radius: 50% 50% 35% 35%;
-    box-shadow: 0 0 15px #ff9900, 0 0 30px #ff5e00;
-    animation: flicker 0.15s infinite alternate;
-    transform-origin: bottom center;
-    transition: transform 0.2s, opacity 0.2s;
-  }
-
-  .smoke {
-    position: absolute;
-    top: -30px;
-    left: 50%;
-    width: 10px;
-    height: 10px;
-    background: rgba(220, 220, 220, 0.6);
-    border-radius: 50%;
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .smoke.puff {
-    animation: smokeRise 1.2s ease-out forwards;
-  }
-
-  @keyframes flicker {
-    0% { transform: translateX(-50%) rotate(-3deg) scale(1); }
-    100% { transform: translateX(-50%) rotate(3deg) scale(1.06); }
-  }
-
-  @keyframes smokeRise {
-    0% { opacity: 0.8; transform: translate(-50%, 0) scale(1); }
-    100% { opacity: 0; transform: translate(-30%, -45px) scale(2.8); }
-  }
-
-  .cake-top {
-    width: 180px;
-    height: 55px;
-    background: #ff8fa3;
-    border-radius: 15px 15px 5px 5px;
-    position: relative;
-    box-shadow: inset 0 -8px 0 #ff758f;
-  }
-
-  /* Frosting drips */
-  .cake-top::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 22px;
-    background: #fff0f3;
-    border-radius: 15px 15px 12px 12px;
-  }
-
-  .cake-bottom {
-    width: 220px;
-    height: 70px;
-    background: #ff4d6d;
-    border-radius: 12px 12px 8px 8px;
-    position: relative;
-    box-shadow: inset 0 -10px 0 #c9184a;
-  }
-
-  .cake-plate {
-    width: 260px;
-    height: 14px;
-    background: #e0e1dd;
-    border-radius: 10px;
-    box-shadow: 0 6px 15px rgba(0,0,0,0.5);
-  }
-
-  /* Hold Prompt & Progress Ring */
-  .hold-instruction {
-    margin-top: 35px;
-    text-align: center;
-    font-size: 1.2rem;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    color: #ffccd5;
-    animation: pulseText 1.5s infinite;
-  }
-
-  .progress-bar-wrap {
-    width: 200px;
-    height: 10px;
-    background: rgba(255,255,255,0.15);
-    border-radius: 10px;
-    margin-top: 12px;
-    overflow: hidden;
-  }
-
-  .progress-fill {
-    width: 0%;
-    height: 100%;
-    background: linear-gradient(90deg, #ffde59, #ff6b8b);
-    border-radius: 10px;
-    transition: width 0.05s linear;
-  }
-
-  @keyframes pulseText {
-    0%, 100% { opacity: 0.7; transform: scale(1); }
-    50% { opacity: 1; transform: scale(1.04); }
-  }
-
-  /* --- SCENE 2: TWO PHOTOS + ICE CREAM --- */
-  .photos-stage {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    width: 100%;
-    max-width: 360px;
-    align-items: center;
-  }
-
-  .photo-card {
-    position: relative;
-    width: 240px;
-    height: 480px;
-    border-radius: 18px;
-    border: 5px solid #fff;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.45);
-    overflow: hidden;
-    background: #333;
-  }
-
-  .photo-card img.her-photo {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  /* Ice Cream Overlay */
-  .ice-cream-overlay {
-    position: absolute;
-    width: 65px;
-    height: 85px;
-    transform: translate(-50%, -50%);
-    pointer-events: none;
-    transition: clip-path 0.1s linear, opacity 0.3s ease;
-    clip-path: inset(0% 0% 0% 0%);
-  }
-
-  /* Animated Tongue */
-  .tongue {
-    position: absolute;
-    width: 34px;
-    height: 42px;
-    background: #ff4d6d;
-    border: 2px solid #c9184a;
-    border-radius: 10px 10px 20px 20px;
-    transform: translate(-50%, -15%) scaleY(0);
-    transform-origin: top center;
-    opacity: 0;
-    pointer-events: none;
-    z-index: 5;
-  }
-
-  .tongue::after {
-    content: '';
-    position: absolute;
-    top: 4px;
-    left: 50%;
-    width: 2px;
-    height: 22px;
-    background: #c9184a;
-    transform: translateX(-50%);
-    border-radius: 2px;
-  }
-
-  .tongue.licking {
-    opacity: 1;
-    animation: lickMotion 0.32s infinite alternate ease-in-out;
-  }
-
-  @keyframes lickMotion {
-    0% { transform: translate(-50%, -10%) scaleY(0.3) rotate(-8deg); }
-    100% { transform: translate(-50%, -35%) scaleY(1.1) rotate(8deg); }
-  }
-
-  /* --- SCENE 3: FINAL WISH & TREAT FORM --- */
-  .wish-card {
-    background: rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 24px;
-    padding: 24px;
-    width: 100%;
-    max-width: 380px;
-    text-align: center;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
-  }
-
-  .final-photo {
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 4px solid #ffde59;
-    box-shadow: 0 6px 20px rgba(255, 222, 89, 0.35);
-    margin-bottom: 15px;
-  }
-
-  .warm-wish-text {
-    font-size: 1.05rem;
-    line-height: 1.55;
-    color: #fff0f3;
-    margin-bottom: 20px;
-  }
-
-  .treat-input {
-    width: 100%;
-    padding: 13px 15px;
-    border-radius: 14px;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    background: rgba(0, 0, 0, 0.25);
-    color: #fff;
-    font-family: 'Quicksand', sans-serif;
-    font-size: 1rem;
-    outline: none;
-    margin-bottom: 14px;
-    user-select: text;
-    -webkit-user-select: text;
-  }
-
-  .treat-input::placeholder {
-    color: rgba(255, 255, 255, 0.6);
-  }
-
-  .treat-input:focus {
-    border-color: #ffde59;
-  }
-
-  .send-btn {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 14px;
-    background: linear-gradient(135deg, #ffde59 0%, #ff914d 100%);
-    color: #1a0636;
-    font-family: 'Fredoka', cursive;
-    font-size: 1.15rem;
-    cursor: pointer;
-    box-shadow: 0 6px 18px rgba(255, 145, 77, 0.4);
-    transition: transform 0.15s ease;
-  }
-
-  .send-btn:active {
-    transform: scale(0.96);
-  }
-
-  /* Confetti Canvas */
-  #confetti-canvas {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 10;
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday! 🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Playfair+Display:ital,wght@0,600;1,600&family=Quicksand:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-<canvas id="confetti-canvas"></canvas>
+  <!-- Ambient Bokeh & Confetti Layers -->
+  <div id="bokeh-layer" aria-hidden="true"></div>
+  <canvas id="confetti-canvas"></canvas>
 
-<!-- Online Happy Birthday Song -->
-<audio id="bday-song" preload="auto" loop>
-  <source src="https://upload.wikimedia.org/wikipedia/commons/6/6e/Happy_Birthday_to_You_-_piano.ogg" type="audio/ogg">
-  <source src="https://www.soundjay.com/human/sounds/applause-01.mp3" type="audio/mpeg">
-</audio>
+  <!-- Online Happy Birthday Piano Track -->
+  <audio id="bday-song" preload="auto" loop>
+    <source src="https://upload.wikimedia.org/wikipedia/commons/6/6e/Happy_Birthday_to_You_-_piano.ogg" type="audio/ogg" />
+    <source src="https://www.soundjay.com/human/sounds/applause-01.mp3" type="audio/mpeg" />
+  </audio>
 
-<!-- SCENE 1: CAKE & CANDLES -->
-<div id="scene-1" class="scene">
-  <div id="birthday-banner">Happy Birthday, <span id="name-slot"></span>! 🎉</div>
-  
-  <div id="cake-wrapper" class="cake-wrapper">
-    <div class="candles">
-      <div class="candle"><div class="flame" id="flame-1"></div><div class="smoke" id="smoke-1"></div></div>
-      <div class="candle"><div class="flame" id="flame-2"></div><div class="smoke" id="smoke-2"></div></div>
-      <div class="candle"><div class="flame" id="flame-3"></div><div class="smoke" id="smoke-3"></div></div>
+  <!-- ================= SCENE 1: CAKE & CANDLES ================= -->
+  <main id="scene-1" class="scene">
+    <header id="birthday-banner" class="banner">
+      <span class="banner-sub">Make a wish &amp; celebrate</span>
+      <h1>Happy Birthday, <span id="name-slot"></span>!</h1>
+    </header>
+
+    <div id="cake-wrapper" class="cake-wrapper">
+      <div id="candle-glow" class="candle-glow"></div>
+
+      <div class="candles">
+        <div class="candle">
+          <div class="wick"></div>
+          <div class="flame" id="flame-1"></div>
+          <div class="smoke" id="smoke-1"></div>
+        </div>
+        <div class="candle">
+          <div class="wick"></div>
+          <div class="flame" id="flame-2"></div>
+          <div class="smoke" id="smoke-2"></div>
+        </div>
+        <div class="candle">
+          <div class="wick"></div>
+          <div class="flame" id="flame-3"></div>
+          <div class="smoke" id="smoke-3"></div>
+        </div>
+      </div>
+
+      <!-- Top Tier -->
+      <div class="cake-tier tier-top">
+        <div class="frosting-drips"></div>
+        <div class="sprinkles"></div>
+      </div>
+
+      <!-- Middle Tier -->
+      <div class="cake-tier tier-mid">
+        <div class="frosting-drips"></div>
+        <div class="ribbon"></div>
+      </div>
+
+      <!-- Bottom Tier -->
+      <div class="cake-tier tier-bot">
+        <div class="frosting-drips"></div>
+      </div>
+
+      <div class="cake-stand"></div>
+      <div class="cake-stand-base"></div>
     </div>
-    <div class="cake-top"></div>
-    <div class="cake-bottom"></div>
-    <div class="cake-plate"></div>
-  </div>
 
-  <div id="blow-prompt" class="hold-instruction">Hold the screen to blow out the candles! 🌬️</div>
-  <div id="blow-bar-wrap" class="progress-bar-wrap">
-    <div id="blow-progress" class="progress-fill"></div>
-  </div>
-</div>
+    <div id="blow-controls" class="controls-box">
+      <p id="blow-prompt" class="hold-instruction">Press &amp; hold anywhere to blow out the candles 🌬️</p>
+      <div class="progress-track">
+        <div id="blow-progress" class="progress-fill"></div>
+      </div>
+    </div>
+  </main>
 
-<!-- SCENE 2: TWO PHOTOS + ICE CREAM OVERLAY -->
-<div id="scene-2" class="scene hidden">
-  <div class="photos-stage">
-    <!-- Photo 1 -->
-    <div class="photo-card">
-      <img id="photo-1-img" class="her-photo" src="" alt="Photo 1">
-      <div id="tongue-1" class="tongue"></div>
-      <!-- Cute SVG Ice Cream Cone -->
-      <svg id="icecream-1" class="ice-cream-overlay" viewBox="0 0 100 130">
-        <polygon points="30,65 70,65 50,125" fill="#e09f3e" stroke="#b0751e" stroke-width="3"/>
-        <circle cx="50" cy="48" r="26" fill="#ff758f"/>
-        <circle cx="38" cy="36" r="14" fill="#fff0f3"/>
-        <circle cx="62" cy="38" r="12" fill="#ffde59"/>
-        <circle cx="50" cy="20" r="6" fill="#d90429"/>
-      </svg>
+  <!-- ================= SCENE 2: POLAROIDS + ICE CREAM ================= -->
+  <section id="scene-2" class="scene hidden">
+    <div class="polaroid-stage">
+      <!-- Polaroid 1 -->
+      <div class="polaroid tilt-left" id="card-1">
+        <div class="photo-frame">
+          <img id="photo-1-img" class="her-photo" src="" alt="Birthday memory 1" />
+          <div id="tongue-1" class="tongue"></div>
+          <div id="nom-layer-1" class="nom-layer"></div>
+
+          <!-- Detailed SVG Soft-Serve Ice Cream -->
+          <svg id="icecream-1" class="ice-cream-overlay" viewBox="0 0 100 140">
+            <defs>
+              <linearGradient id="coneGrad1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f4a261" />
+                <stop offset="100%" stop-color="#b5651d" />
+              </linearGradient>
+            </defs>
+            <polygon points="28,68 72,68 50,134" fill="url(#coneGrad1)" stroke="#8d4910" stroke-width="2.5" stroke-linejoin="round" />
+            <line x1="36" y1="84" x2="64" y2="84" stroke="#8d4910" stroke-width="1.5" opacity="0.5" />
+            <line x1="41" y1="102" x2="59" y2="102" stroke="#8d4910" stroke-width="1.5" opacity="0.5" />
+            <circle cx="50" cy="54" r="24" fill="#ff758f" />
+            <circle cx="38" cy="40" r="15" fill="#fff0f3" />
+            <circle cx="62" cy="42" r="14" fill="#ffde59" />
+            <circle cx="50" cy="26" r="13" fill="#ff8fa3" />
+            <circle cx="50" cy="12" r="6" fill="#d90429" />
+            <circle cx="48" cy="10" r="2" fill="#ffffff" opacity="0.8" />
+          </svg>
+        </div>
+        <div class="polaroid-caption">Sweetest birthday girl 🍓</div>
+      </div>
+
+      <!-- Polaroid 2 -->
+      <div class="polaroid tilt-right" id="card-2">
+        <div class="photo-frame">
+          <img id="photo-2-img" class="her-photo" src="" alt="Birthday memory 2" />
+          <div id="tongue-2" class="tongue"></div>
+          <div id="nom-layer-2" class="nom-layer"></div>
+
+          <!-- Detailed SVG Mint-Berry Ice Cream -->
+          <svg id="icecream-2" class="ice-cream-overlay" viewBox="0 0 100 140">
+            <defs>
+              <linearGradient id="coneGrad2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f4a261" />
+                <stop offset="100%" stop-color="#b5651d" />
+              </linearGradient>
+            </defs>
+            <polygon points="28,68 72,68 50,134" fill="url(#coneGrad2)" stroke="#8d4910" stroke-width="2.5" stroke-linejoin="round" />
+            <line x1="36" y1="84" x2="64" y2="84" stroke="#8d4910" stroke-width="1.5" opacity="0.5" />
+            <line x1="41" y1="102" x2="59" y2="102" stroke="#8d4910" stroke-width="1.5" opacity="0.5" />
+            <circle cx="50" cy="54" r="24" fill="#72efdd" />
+            <circle cx="38" cy="40" r="15" fill="#ff8fa3" />
+            <circle cx="62" cy="42" r="14" fill="#fff0f3" />
+            <circle cx="50" cy="26" r="13" fill="#c77dff" />
+            <circle cx="50" cy="12" r="6" fill="#d90429" />
+            <circle cx="48" cy="10" r="2" fill="#ffffff" opacity="0.8" />
+          </svg>
+        </div>
+        <div class="polaroid-caption">Extra scoop for you 🍦</div>
+      </div>
     </div>
 
-    <!-- Photo 2 -->
-    <!-- <div class="photo-card"> -->
-      <!-- <img id="photo-2-img" class="her-photo" src="" alt="Photo 2"> -->
-      <!-- <div id="tongue-2" class="tongue"></div> -->
-      <!-- Cute SVG Ice Cream Cone -->
-      <!-- <svg id="icecream-2" class="ice-cream-overlay" viewBox="0 0 100 130">
-        <polygon points="30,65 70,65 50,125" fill="#e09f3e" stroke="#b0751e" stroke-width="3"/>
-        <circle cx="50" cy="48" r="26" fill="#72efdd"/>
-        <circle cx="38" cy="36" r="14" fill="#ff8fa3"/>
-        <circle cx="62" cy="38" r="12" fill="#fff0f3"/>
-        <circle cx="50" cy="20" r="6" fill="#d90429"/>
-      </svg> -->
-    <!-- </div> -->
-  </div>
+    <div class="controls-box">
+      <p id="eat-prompt" class="hold-instruction">Hold the screen to finish the ice cream! 👅🍦</p>
+      <div class="progress-track">
+        <div id="eat-progress" class="progress-fill"></div>
+      </div>
+    </div>
+  </section>
 
-  <div id="eat-prompt" class="hold-instruction">Hold the screen to eat the ice cream! 🍦</div>
-  <div class="progress-bar-wrap">
-    <div id="eat-progress" class="progress-fill"></div>
-  </div>
-</div>
+  <!-- ================= SCENE 3: WARM WISH & TREAT ORDER ================= -->
+  <section id="scene-3" class="scene hidden">
+    <div class="wish-card">
+      <div class="avatar-ring">
+        <img id="photo-3-img" class="final-photo" src="" alt="Birthday Girl" />
+      </div>
 
-<!-- SCENE 3: WARM WISH & FOOD REQUEST -->
-<div id="scene-3" class="scene hidden">
-  <div class="wish-card">
-    <img id="photo-3-img" class="final-photo" src="" alt="Birthday Girl">
-    <div id="warm-wish" class="warm-wish-text"></div>
-    <input type="text" id="food-input" class="treat-input" placeholder="What do you want to eat today? 🍕🍰">
-    <button id="send-treat-btn" class="send-btn">Send My Order 💌</button>
-  </div>
-</div>
+      <h2 class="wish-heading">A Special Wish For You ✨</h2>
+      <p id="warm-wish" class="warm-wish-text"></p>
 
-<script>
-  // =========================================================================
-  // 1. USER CONFIGURATION (EDIT THESE VALUES BEFORE SENDING TO HER)
-  // =========================================================================
-  const CONFIG = {
-    herName: "Nilakshi", // <-- Put her name here
-    
-    // Your WhatsApp number with country code (no '+' or spaces). Example: "919876543210"
-    yourWhatsAppNumber: "919051142970", 
+      <div class="craving-chips" id="craving-chips">
+        <button type="button" class="chip" data-food="Chocolate Truffle Cake 🍫">Cake 🍫</button>
+        <button type="button" class="chip" data-food="Cheesy Pizza 🍕">Pizza 🍕</button>
+        <button type="button" class="chip" data-food="Ice Cream Tub 🍨">Ice Cream 🍨</button>
+        <button type="button" class="chip" data-food="Boba & Pastries 🧋">Boba &amp; Treats 🧋</button>
+      </div>
 
-    // Replace these placeholder URLs with links to her photos (or local filenames like "pic1.jpg")
-    photo1Url: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=500&q=80",
-    photo2Url: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500&q=80",
-    photo3Url: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500&q=80",
+      <input
+        type="text"
+        id="food-input"
+        class="treat-input"
+        placeholder="Or type anything you're craving..."
+        autocomplete="off"
+      />
 
-    // HARDCODED ICE CREAM COORDINATES (in % relative to each photo box)
-    // Adjust 'top' and 'left' so the ice cream sits right at her mouth!
-    iceCream1Pos: { top: "62%", left: "50%" },
-    // iceCream2Pos: { top: "60%", left: "52%" },
+      <button type="button" id="send-treat-btn" class="send-btn">
+        Send My Birthday Order 💌
+      </button>
+    </div>
+  </section>
 
-    // Your warm birthday wish on the final screen
-    warmWishMessage: "Happy Birthday to the brightest, most cheerful person! Onek valo katuk tomar din. Etodur e thekeo karor sathe eto comfortable feel kora jay eta jantam na tomar sathe alap na hole! You have no idea tumi amar life e kotota contribute korecho. Ekta rough somoye amar life e enter korechile out of the blue. Ar janina kivabe etogulo mas kete gelo. Tomar theke ami onek kichu sikhechi. Ekhon nijeke onek better express korte pari without hesitation. Tomay haste dekhle mon valo hoye jay. May you stay happy and blessed for the rest of your life. Jotodurei thaki, amar blessings ar prayers sob somoy tomar opor thakbe. I wish the happiest birthday to the sweetest girl. Happy birthday ✨🎂. Ar nicher box tay lekho ki khete chao. It's good je zomato exist kore nahole to kichu khawateo partam na."
-  };
-  // =========================================================================
-
-  // Apply Config
-  document.getElementById("name-slot").textContent = CONFIG.herName;
-  document.getElementById("photo-1-img").src = CONFIG.photo1Url;
-  // document.getElementById("photo-2-img").src = CONFIG.photo2Url;
-  document.getElementById("photo-3-img").src = CONFIG.photo3Url;
-  document.getElementById("warm-wish").textContent = CONFIG.warmWishMessage;
-
-  const ic1 = document.getElementById("icecream-1");
-  const t1 = document.getElementById("tongue-1");
-  ic1.style.top = CONFIG.iceCream1Pos.top;
-  ic1.style.left = CONFIG.iceCream1Pos.left;
-  t1.style.top = CONFIG.iceCream1Pos.top;
-  t1.style.left = CONFIG.iceCream1Pos.left;
-
-  // const ic2 = document.getElementById("icecream-2");
-  // const t2 = document.getElementById("tongue-2");
-  // ic2.style.top = CONFIG.iceCream2Pos.top;
-  // ic2.style.left = CONFIG.iceCream2Pos.left;
-  // t2.style.top = CONFIG.iceCream2Pos.top;
-  // t2.style.left = CONFIG.iceCream2Pos.left;
-
-  // State Management
-  let currentStage = 1; // 1 = blow candles, 2 = eat ice cream, 3 = final card
-  let isHolding = false;
-  let blowProgress = 0;
-  let eatProgress = 0;
-  let candlesOut = false;
-  let iceCreamFinished = false;
-
-  const blowBar = document.getElementById("blow-progress");
-  const eatBar = document.getElementById("eat-progress");
-  const flames = [document.getElementById("flame-1"), document.getElementById("flame-2"), document.getElementById("flame-3")];
-  const smokes = [document.getElementById("smoke-1"), document.getElementById("smoke-2"), document.getElementById("smoke-3")];
-  const song = document.getElementById("bday-song");
-
-  // Hold Listeners (Supports both Touch & Mouse)
-  function startHold(e) {
-    if (e.target.tagName === "INPUT" || e.target.tagName === "BUTTON") return;
-    isHolding = true;
-    if (currentStage === 2 && !iceCreamFinished) {
-      t1.classList.add("licking");
-      // t2.classList.add("licking");
-    }
-  }
-
-  function endHold() {
-    isHolding = false;
-    t1.classList.remove("licking");
-    // t2.classList.remove("licking");
-  }
-
-  window.addEventListener("touchstart", startHold, { passive: true });
-  window.addEventListener("touchend", endHold);
-  window.addEventListener("mousedown", startHold);
-  window.addEventListener("mouseup", endHold);
-
-  // Main Animation Loop
-  function updateLoop() {
-    // STAGE 1: Blowing Candles
-    if (currentStage === 1 && !candlesOut) {
-      if (isHolding) {
-        blowProgress += 1.4; // ~1.2 seconds to blow out
-        // Flicker flames intensely while blowing
-        flames.forEach(f => {
-          const shrink = Math.max(0.2, 1 - (blowProgress / 120));
-          f.style.transform = `translateX(-50%) scale(${shrink}) rotate(${(Math.random() - 0.5) * 35}deg)`;
-        });
-      } else if (blowProgress > 0) {
-        blowProgress = Math.max(0, blowProgress - 0.8);
-        flames.forEach(f => f.style.transform = `translateX(-50%) scale(1)`);
-      }
-
-      blowBar.style.width = `${Math.min(100, blowProgress)}%`;
-
-      if (blowProgress >= 100) {
-        candlesOut = true;
-        onCandlesBlownOut();
-      }
-    }
-
-    // STAGE 2: Eating Ice Cream
-    if (currentStage === 2 && !iceCreamFinished) {
-      if (isHolding) {
-        eatProgress += 0.9; // ~1.8 seconds of licking to finish
-        // Clip the ice cream from top to bottom as it gets eaten
-        const eatenPercent = Math.min(100, eatProgress);
-        ic1.style.clipPath = `inset(${eatenPercent}% 0% 0% 0%)`;
-        // ic2.style.clipPath = `inset(${eatenPercent}% 0% 0% 0%)`;
-      }
-
-      eatBar.style.width = `${Math.min(100, eatProgress)}%`;
-
-      if (eatProgress >= 100) {
-        iceCreamFinished = true;
-        onIceCreamFinished();
-      }
-    }
-
-    requestAnimationFrame(updateLoop);
-  }
-  requestAnimationFrame(updateLoop);
-
-  // Transition 1 -> 2
-  function onCandlesBlownOut() {
-    // Extinguish flames & show smoke
-    flames.forEach(f => f.style.opacity = "0");
-    smokes.forEach(s => s.classList.add("puff"));
-
-    // Hide prompt & play birthday song + confetti
-    document.getElementById("blow-prompt").style.opacity = "0";
-    document.getElementById("blow-bar-wrap").style.opacity = "0";
-    document.getElementById("birthday-banner").classList.add("show");
-    
-    song.play().catch(() => { /* Autoplay fallback handled by user interaction */ });
-    launchConfetti();
-
-    // After 4 seconds of celebrating, drop the cake and show her photos
-    setTimeout(() => {
-      document.getElementById("cake-wrapper").classList.add("drop-down");
-      setTimeout(() => {
-        document.getElementById("scene-1").classList.add("hidden");
-        document.getElementById("scene-2").classList.remove("hidden");
-        currentStage = 2;
-        isHolding = false;
-      }, 900);
-    }, 4000);
-  }
-
-  // Transition 2 -> 3
-  function onIceCreamFinished() {
-    t1.classList.remove("licking");
-    // t2.classList.remove("licking");
-    ic1.style.opacity = "0";
-    // ic2.style.opacity = "0";
-    document.getElementById("eat-prompt").textContent = "Yum! All gone! 😋";
-
-    setTimeout(() => {
-      document.getElementById("scene-2").classList.add("hidden");
-      document.getElementById("scene-3").classList.remove("hidden");
-      currentStage = 3;
-      launchConfetti();
-    }, 1000);
-  }
-
-  // Send Food Choice via WhatsApp
-  document.getElementById("send-treat-btn").addEventListener("click", () => {
-    const craving = document.getElementById("food-input").value.trim();
-    if (!craving) {
-      alert("Type what you want to eat first! 🍕🍰");
-      return;
-    }
-    const text = encodeURIComponent(`Hey! For my birthday treat, I want to eat: ${craving} 🎂✨`);
-    window.open(`https://wa.me/${CONFIG.yourWhatsAppNumber}?text=${text}`, "_blank");
-  });
-
-  // Simple Lightweight Confetti Effect
-  function launchConfetti() {
-    const canvas = document.getElementById("confetti-canvas");
-    const ctx = canvas.getContext("2d");
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-
-    const pieces = Array.from({ length: 80 }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height - canvas.height,
-      r: Math.random() * 6 + 4,
-      color: ["#ffde59", "#ff6b8b", "#72efdd", "#ffffff", "#ff914d"][Math.floor(Math.random() * 5)],
-      vy: Math.random() * 3 + 2,
-      vx: (Math.random() - 0.5) * 2
-    }));
-
-    let frames = 0;
-    function draw() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      pieces.forEach(p => {
-        p.y += p.vy;
-        p.x += p.vx;
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fill();
-      });
-      frames++;
-      if (frames < 180) requestAnimationFrame(draw);
-      else ctx.clearRect(0, 0, canvas.width, canvas.height);
-    }
-    draw();
-  }
-</script>
+  <script src="script.js"></script>
 </body>
 </html>
