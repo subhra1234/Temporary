@@ -26,7 +26,7 @@ const CONFIG = {
 
   // Warm birthday message shown on the final card
   warmWishMessage:
-    "appy Birthday to the brightest, most cheerful person! Onek valo katuk tomar din. Etodur e thekeo karor sathe eto comfortable feel kora jay eta jantam na tomar sathe alap na hole! You have no idea tumi amar life e kotota contribute korecho. Ekta rough somoye amar life e enter korechile out of the blue. Ar janina kivabe etogulo mas kete gelo. Tomar theke ami onek kichu sikhechi. Ekhon nijeke onek better express korte pari without hesitation. Tomay haste dekhle mon valo hoye jay. May you stay happy and blessed for the rest of your life. Jotodurei thaki, amar blessings ar prayers sob somoy tomar opor thakbe. I wish the happiest birthday to the sweetest girl. Happy birthday ✨🎂. Ar nicher box tay lekho ki khete chao. It's good je zomato exist kore nahole to kichu khawateo partam na."
+    "Happy Birthday to the brightest, most cheerful person! Onek valo katuk tomar din. Etodur e thekeo karor sathe eto comfortable feel kora jay eta jantam na tomar sathe alap na hole! You have no idea tumi amar life e kotota impact korecho. Ekta rough somoye amar life e enter korechile out of the blue. Ar janina kivabe etogulo mas kete gelo. Tomar theke ami onek kichu sikhechi. Ekhon nijeke onek better express korte pari without hesitation. Tomay haste dekhle mon valo hoye jay. May you stay happy and blessed for the rest of your life. Jotodurei thaki, amar blessings ar prayers sob somoy tomar opor thakbe. I wish the happiest birthday to the sweetest girl. Happy birthday ✨🎂. Ar nicher box tay lekho ki khete chao. It's good je zomato exist kore nahole to kichu khawateo partam na."
 };
 // =========================================================================
 
